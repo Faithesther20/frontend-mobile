@@ -1,24 +1,58 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+// app/_layout.tsx
+import React from 'react';
+import { Tabs } from 'expo-router';
+import { FontAwesome } from '@expo/vector-icons';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs  screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: "#1E90FF",
+        tabBarInactiveTintColor: "#6B7280",
+      }}>
+  <Tabs.Screen
+    name="movies"
+    options={{
+      title: 'Movies',
+      headerShown: false,
+      tabBarIcon: ({ color, size }) => <FontAwesome name="film" color={color} size={size} />
+    }}
+  />
+  <Tabs.Screen
+    name="books"
+    options={{
+      title: 'Books',
+      headerShown: false,
+      tabBarIcon: ({ color, size }) => <FontAwesome name="book" color={color} size={size} />
+    }}
+  />
+  <Tabs.Screen
+    name="messages"
+    options={{
+      title: 'Messages',
+      headerShown: false,
+      tabBarIcon: ({ color, size }) => <FontAwesome name="music" color={color} size={size} />
+    }}
+  />
+  <Tabs.Screen
+    name="goals"
+    options={{
+      title: 'Goals',
+      headerShown: false,
+      tabBarIcon: ({ color, size }) => <FontAwesome name="check-circle" color={color} size={size} />
+    }}
+  />
+  <Tabs.Screen
+    name="accounts"
+    options={{
+      title: 'Account',
+      headerShown: false,
+      tabBarIcon: ({ color, size }) => <FontAwesome name="user" color={color} size={size} />
+    }}
+  />
+</Tabs>
+
+
   );
 }
